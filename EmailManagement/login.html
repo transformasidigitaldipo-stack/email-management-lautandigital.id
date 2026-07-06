@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Email Management Template — Login Page | Credit: lautandigital.id -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk — Email Management</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-wrapper">
+  <aside class="auth-aside">
+    <div class="auth-brand">
+      <span class="logo-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+      </span>
+      MailBox
+    </div>
+    <div class="auth-aside-content">
+      <h1>Kelola semua email Anda dalam satu tempat.</h1>
+      <p>Inbox, Sent, Draft, Spam, dan Sampah — semuanya rapi, cepat, dan mudah diakses kapan saja.</p>
+      <ul class="auth-feature-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Antarmuka bersih & responsif</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Filter spam otomatis</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Pencarian email instan</li>
+      </ul>
+    </div>
+    <div class="auth-aside-footer">© 2026 MailBox Template — by lautandigital.id</div>
+  </aside>
+
+  <section class="auth-form-side">
+    <h2>Selamat Datang Kembali</h2>
+    <p class="auth-subtitle">Masuk untuk mengakses email Anda.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Alamat Email</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="email">
+        </div>
+        <div class="error-msg" id="loginEmailError"></div>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+          <button type="button" class="form-toggle-password" data-target="loginPassword" aria-label="Tampilkan password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="error-msg" id="loginPasswordError"></div>
+      </div>
+
+      <div class="form-row-split">
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberMe"> Ingat saya
+        </label>
+        <a href="#" style="font-size:13.5px;">Lupa password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+
+    <div class="auth-divider">atau</div>
+
+    <p class="auth-switch">
+      Belum punya akun? <a href="register.html">Daftar sekarang</a>
+    </p>
+  </section>
+</div>
+
+<div class="toast-stack"></div>
+
+<footer class="credit-footer">
+  Email Management Template &mdash; Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a>
+</footer>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
+<!-- Credit: lautandigital.id -->

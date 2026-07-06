@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- Email Management Template — Dashboard Page | Credit: lautandigital.id -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Email Management</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="topbar-brand">
+      <span class="logo-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+      </span>
+      <span class="brand-text">MailBox</span>
+    </div>
+
+    <div class="topbar-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="Cari email berdasarkan pengirim atau subjek...">
+    </div>
+
+    <div class="topbar-actions">
+      <div class="user-menu">
+        <button class="user-avatar" id="userAvatar">U</button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-header">
+            <strong id="userDisplayName">Pengguna</strong>
+            <span id="userDisplayEmail">user@email.com</span>
+          </div>
+          <button class="user-dropdown-item" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Pengaturan
+          </button>
+          <button class="user-dropdown-item danger" id="logoutBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17 21 12l-5-5"/><path d="M21 12H9"/></svg>
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="compose-btn" id="composeBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Tulis Email
+      </button>
+
+      <ul class="nav-menu">
+        <li>
+          <button class="nav-item active" data-folder="inbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>
+            Inbox
+            <span class="nav-count" id="inboxUnreadCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-folder="starred">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Berbintang
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-folder="sent">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Terkirim
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-folder="drafts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Draft
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-folder="spam">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+            Spam
+            <span class="nav-count" id="spamCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-folder="trash">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+            Sampah
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="storage-box">
+        <span>Penyimpanan</span>
+        <div class="storage-bar"><div class="storage-bar-fill" style="width:34%;"></div></div>
+        <span>3.4 GB dari 15 GB digunakan</span>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content-area">
+      <section class="mail-list-panel">
+        <div class="mail-list-toolbar">
+          <span class="folder-title" id="folderTitle">Inbox</span>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="mail-list" id="mailList"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+          <h3>Tidak ada email</h3>
+          <p>Folder ini kosong saat ini. Email baru akan muncul di sini.</p>
+        </div>
+      </section>
+
+      <!-- Reading pane -->
+      <section class="reading-pane hidden" id="readingPane">
+        <div class="reading-toolbar">
+          <button class="btn-icon" id="closeReadingBtn" title="Tutup" aria-label="Tutup">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <button class="btn-icon" id="deleteReadingBtn" title="Hapus" aria-label="Hapus">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+          </button>
+          <button class="btn-icon" id="spamReadingBtn" title="Tandai spam" aria-label="Tandai spam">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+          </button>
+          <button class="btn-icon spacer" id="starReadingBtn" title="Bintangi" aria-label="Bintangi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+
+        <div class="reading-body">
+          <h1 class="reading-subject" id="readingSubject"></h1>
+          <div class="reading-meta">
+            <div class="mail-avatar" id="readingSenderInitials"></div>
+            <div class="reading-meta-text">
+              <strong id="readingSenderName"></strong>
+              <span id="readingSenderMeta"></span>
+            </div>
+          </div>
+          <div class="reading-content" id="readingBody"></div>
+
+          <div class="reading-footer-actions">
+            <button class="btn btn-ghost btn-sm">Balas</button>
+            <button class="btn btn-ghost btn-sm">Teruskan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Compose modal -->
+<div class="modal-overlay hidden" id="composeModalOverlay">
+  <div class="compose-modal">
+    <div class="compose-header">
+      Email Baru
+      <div class="spacer">
+        <button type="button" id="closeComposeBtn" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <form id="composeForm">
+      <div class="compose-body">
+        <div class="compose-field">
+          <label for="composeTo">Kepada</label>
+          <input type="email" id="composeTo" placeholder="Alamat email penerima" required>
+        </div>
+        <div class="compose-field">
+          <label for="composeSubject">Subjek</label>
+          <input type="text" id="composeSubject" placeholder="Subjek email">
+        </div>
+        <textarea id="composeBody" placeholder="Tulis pesan Anda di sini..."></textarea>
+      </div>
+      <div class="compose-footer">
+        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn-icon" id="discardComposeBtn" title="Buang" aria-label="Buang">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-stack"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
+<!-- Credit: lautandigital.id -->

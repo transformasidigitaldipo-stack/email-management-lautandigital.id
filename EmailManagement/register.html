@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Email Management Template — Register Page | Credit: lautandigital.id -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — Email Management</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-wrapper">
+  <aside class="auth-aside">
+    <div class="auth-brand">
+      <span class="logo-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+      </span>
+      MailBox
+    </div>
+    <div class="auth-aside-content">
+      <h1>Buat akun dan mulai kelola email Anda.</h1>
+      <p>Gratis, cepat, dan tanpa ribet. Cukup isi form di samping untuk mulai menggunakan MailBox.</p>
+      <ul class="auth-feature-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Setup akun dalam hitungan detik</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Keamanan data terjamin</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Akses dari perangkat manapun</li>
+      </ul>
+    </div>
+    <div class="auth-aside-footer">© 2026 MailBox Template — by lautandigital.id</div>
+  </aside>
+
+  <section class="auth-form-side">
+    <h2>Buat Akun Baru</h2>
+    <p class="auth-subtitle">Lengkapi data berikut untuk mendaftar.</p>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="regName">Nama Lengkap</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <input type="text" id="regName" placeholder="Nama lengkap Anda" autocomplete="name">
+        </div>
+        <div class="error-msg" id="regNameError"></div>
+      </div>
+
+      <div class="field">
+        <label for="regEmail">Alamat Email</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+          <input type="email" id="regEmail" placeholder="nama@email.com" autocomplete="email">
+        </div>
+        <div class="error-msg" id="regEmailError"></div>
+      </div>
+
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input type="password" id="regPassword" placeholder="Minimal 6 karakter" autocomplete="new-password">
+          <button type="button" class="form-toggle-password" data-target="regPassword" aria-label="Tampilkan password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="password-strength"><div class="password-strength-bar" id="passwordStrengthBar"></div></div>
+        <div class="error-msg" id="regPasswordError"></div>
+      </div>
+
+      <div class="field">
+        <label for="regConfirmPassword">Konfirmasi Password</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input type="password" id="regConfirmPassword" placeholder="Ulangi password" autocomplete="new-password">
+          <button type="button" class="form-toggle-password" data-target="regConfirmPassword" aria-label="Tampilkan password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="error-msg" id="regConfirmPasswordError"></div>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="regTerms"> Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi
+        </label>
+        <div class="error-msg" id="regTermsError"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Daftar</button>
+    </form>
+
+    <p class="auth-switch">
+      Sudah punya akun? <a href="login.html">Masuk di sini</a>
+    </p>
+  </section>
+</div>
+
+<div class="toast-stack"></div>
+
+<footer class="credit-footer">
+  Email Management Template &mdash; Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a>
+</footer>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
+<!-- Credit: lautandigital.id -->
